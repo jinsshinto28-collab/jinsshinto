@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JINS SHINTO — BCA Student & Cyber Security Enthusiast</title>
+  <meta name="description" content="Personal portfolio of Jins Shinto — BCA Student at MG University, Cyber Security & Networking Intern at SMEC Technologies, aspiring Software Developer.">
+  <meta name="keywords" content="Jins Shinto, BCA, Cyber Security, Networking, Software Developer, SMEC Technologies, Kerala, Portfolio">
+  <meta name="author" content="Jins Shinto">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JINS SHINTO — Developer & Cyber Security Portfolio">
+  <meta property="og:description" content="BCA student passionate about cybersecurity, networking, and software development.">
+  <meta property="og:type" content="website">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── Hero specific layout ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 8rem 1.5rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 7rem 1.5rem 4rem;
+        gap: 3rem;
+      }
+      .hero-photo-col { order: -1; display: flex; justify-content: center; }
+    }
+    .hero-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff;
+    }
+    .hero-name span { display: block; }
+    .hero-role-line {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 600;
+      color: var(--cyan); margin: 1rem 0;
+    }
+    @media (max-width: 900px) { .hero-role-line { justify-content: center; } }
+
+    .hero-photo-wrap {
+      width: 300px; height: 300px;
+      position: relative; display: inline-block;
+    }
+    .photo-outer {
+      width: 300px; height: 300px; border-radius: 50%;
+      background: conic-gradient(var(--cyan) 0deg, var(--blue) 180deg, var(--cyan) 360deg);
+      padding: 4px; animation: spinRing 8s linear infinite;
+    }
+    .photo-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--bg); padding: 4px;
+    }
+    .photo-inner img {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; display: block;
+      border: 2px solid rgba(6,182,212,.3);
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+
+    .photo-badge {
+      position: absolute;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border: 2px solid var(--bg);
+      border-radius: 12px;
+      padding: .5rem .9rem;
+      font-family: 'Poppins', sans-serif; font-size: .72rem; font-weight: 700;
+      color: #fff; white-space: nowrap;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .badge-tl { top: 14px; left: -20px; }
+    .badge-br { bottom: 18px; right: -20px; }
+
+    /* ── Stats row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    /* ── About layout ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── Skills grid ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    @media (max-width: 900px) {
+      .skills-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── Process + quote grid ── */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 4rem;
+    }
+    @media (max-width: 900px) {
+      .process-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── Contact grid ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── Projects grid ── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    /* ── Cert grid ── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ── Bold section overlay text ── */
+    .big-overlay {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 900;
+      color: rgba(255,255,255,.03);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -.02em;
+    }
+
+    /* ── About photo ── */
+    .about-img-wrap {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(6,182,212,.2);
+      box-shadow: 0 20px 60px rgba(6,182,212,.1);
+      position: sticky; top: 120px;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 440px; object-fit: cover; display: block;
+      object-position: top center;
+    }
+    .about-img-caption {
+      padding: 1rem 1.25rem;
+      background: rgba(17,24,39,.9);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* ── Work Process Number ── */
+    .wp-num {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-size: .9rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+    }
+
+    /* ── Quote card ── */
+    .quote-card {
+      background: linear-gradient(135deg, rgba(37,99,235,.15), rgba(6,182,212,.12));
+      border: 1px solid rgba(6,182,212,.25);
+      border-radius: 20px; padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .quote-card::before {
+      content: '"';
+      font-family: 'Poppins', sans-serif;
+      font-size: 8rem; font-weight: 900;
+      color: rgba(6,182,212,.12);
+      position: absolute; top: -1.5rem; left: 1rem;
+      line-height: 1;
+    }
+
+    /* ── Contact info row ── */
+    .contact-info-item {
+      display: flex; align-items: center; gap: 1.1rem;
+      padding: 1rem 1.25rem; border-radius: 14px;
+      background: rgba(17,24,39,.7); border: 1px solid var(--border);
+      transition: all .3s; margin-bottom: .85rem;
+      text-decoration: none;
+    }
+    .contact-info-item:hover {
+      border-color: rgba(6,182,212,.35);
+      box-shadow: 0 4px 20px rgba(6,182,212,.1);
+      transform: translateX(4px);
+    }
+    .ci-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Soft skill chips ── */
+    .soft-chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .soft-chip {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .5rem 1rem; border-radius: 10px; font-size: .82rem;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      color: var(--muted); transition: all .25s;
+    }
+    .soft-chip:hover { border-color: var(--cyan); color: #fff; }
+    .soft-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+
+    /* ── Edu timeline card ── */
+    .edu-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.5rem; border-radius: 16px;
+      background: rgba(17,24,39,.7); border: 1px solid var(--border);
+      margin-bottom: 1.25rem; transition: all .3s;
+    }
+    .edu-card:hover { border-color: rgba(6,182,212,.35); transform: translateX(6px); }
+    .edu-icon {
+      width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(37,99,235,.2); color: var(--blue);
+      font-size: 1.4rem;
+    }
+
+    /* ── Section separator ── */
+    .sep {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(6,182,212,.2), transparent);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;" class="glass-nav">
+  <div class="container" style="height:72px;display:flex;align-items:center;justify-content:space-between;">
+    
+    <!-- Brand -->
+    <a href="#hero" style="display:flex;align-items:center;gap:.7rem;text-decoration:none;">
+      <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#06B6D4);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:1rem;color:#fff;">
+        JS
+      </div>
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;color:#fff;line-height:1.2;">JINS SHINTO</div>
+        <div style="font-size:.68rem;color:var(--cyan);font-family:monospace;letter-spacing:.12em;">BCA · CYBER SEC</div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav style="display:flex;gap:2rem;align-items:center;" class="hide-mobile">
+      <a href="#hero"         class="nav-link" data-section="hero">Home</a>
+      <a href="#about"        class="nav-link" data-section="about">About</a>
+      <a href="#education"    class="nav-link" data-section="education">Education</a>
+      <a href="#skills"       class="nav-link" data-section="skills">Skills</a>
+      <a href="#projects"     class="nav-link" data-section="projects">Projects</a>
+      <a href="#experience"   class="nav-link" data-section="experience">Experience</a>
+      <a href="#contact"      class="nav-link" data-section="contact">Contact</a>
+    </nav>
+
+    <!-- Right Buttons -->
+    <div style="display:flex;align-items:center;gap:.85rem;" class="hide-mobile">
+      <div class="avail-badge">
+        <span class="avail-dot"></span> Open to Opportunities
+      </div>
+      <button data-open-resume class="btn-primary" style="padding:.55rem 1.25rem;font-size:.82rem;">
+        <i data-lucide="file-text" style="width:15px;height:15px;"></i> Resume
+      </button>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button id="menu-open" class="show-mobile" style="background:none;border:none;cursor:pointer;color:#fff;padding:.4rem;">
+      <i data-lucide="menu" style="width:28px;height:28px;"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <button id="menu-close" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;color:#fff;">
+    <i data-lucide="x" style="width:28px;height:28px;"></i>
+  </button>
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+  <button data-open-resume class="btn-primary" style="align-self:flex-start;margin-top:1rem;">
+    <i data-lucide="download" style="width:16px;height:16px;"></i> Download Resume
+  </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Left Text Column -->
+  <div>
+    <!-- Availability -->
+    <div class="avail-badge" style="margin-bottom:1.5rem;">
+      <span class="avail-dot"></span>
+      Available for Opportunities
+    </div>
+
+    <!-- Name -->
+    <h1 class="hero-name">
+      <span>Hello, I'm</span>
+      <span class="text-grad">JINS</span>
+      <span class="text-grad">SHINTO</span>
+    </h1>
+
+    <!-- Animated Role -->
+    <div class="hero-role-line">
+      <span style="color:var(--cyan);">›</span>
+      <span id="typing-text" style="font-family:monospace;"></span>
+      <span style="display:inline-block;width:2px;height:1.1em;background:var(--cyan);animation:blink 1s step-end infinite;vertical-align:text-bottom;"></span>
+    </div>
+
+    <!-- Description -->
+    <p style="color:var(--muted);font-size:.95rem;line-height:1.75;max-width:480px;margin-bottom:1.75rem;">
+      Motivated BCA student with a strong foundation in programming, computer networking, cybersecurity, and problem-solving. Eager to contribute and continuously learn new technologies.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+      <button data-open-resume class="btn-primary">
+        <i data-lucide="download" style="width:17px;height:17px;"></i> Download Resume
+      </button>
+      <a href="#contact" class="btn-outline">
+        <i data-lucide="mail" style="width:17px;height:17px;"></i> Contact Me
+      </a>
+    </div>
+
+    <!-- Social Icons -->
+    <div style="display:flex;gap:.75rem;align-items:center;margin-top:1.5rem;">
+      <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" aria-label="GitHub"
+         style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='var(--muted)'">
+        <i data-lucide="github" style="width:18px;height:18px;"></i>
+      </a>
+      <a href="https://linkedin.com/in/jinsshinto" target="_blank" rel="noopener" aria-label="LinkedIn"
+         style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='var(--muted)'">
+        <i data-lucide="linkedin" style="width:18px;height:18px;"></i>
+      </a>
+      <a href="mailto:jinsshinto28@gmail.com" aria-label="Email"
+         style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='var(--muted)'">
+        <i data-lucide="mail" style="width:18px;height:18px;"></i>
+      </a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" style="max-width:400px;margin-top:2.5rem;">
+      <div class="hero-stat">
+        <div class="num" data-count="3" data-suffix="+">0+</div>
+        <div class="lbl">Years Study</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num" data-count="2" data-suffix="+">0+</div>
+        <div class="lbl">Projects</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num" data-count="3" data-suffix="">0</div>
+        <div class="lbl">Certifications</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Photo Column -->
+  <div class="hero-photo-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <div style="position:relative;display:inline-block;">
+      <!-- Spinning gradient ring -->
+      <div class="photo-outer">
+        <div class="photo-inner">
+          <img src="./images/profile.png" alt="Jins Shinto — Profile Photo" />
+        </div>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="photo-badge badge-tl">
+        <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+        Cyber Security Intern
+      </div>
+      <div class="photo-badge badge-br">
+        <i data-lucide="graduation-cap" style="width:14px;height:14px;"></i>
+        BCA @ MG University
+      </div>
+    </div>
+
+    <!-- Location tag -->
+    <div style="display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.82rem;margin-top:1.75rem;">
+      <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--cyan);"></i>
+      Kerala, India
+    </div>
+  </div>
+
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT SECTION
+════════════════════════════════════════════════ -->
+<section id="about" class="section-pad" style="background:rgba(7,10,19,.5);">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Photo Side -->
+      <div>
+        <div class="about-img-wrap">
+          <img src="./images/profile.png" alt="Jins Shinto" style="height:440px;" />
+          <div class="about-img-caption">
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;color:#fff;">JINS SHINTO</div>
+              <div style="font-size:.75rem;color:var(--muted);">BCA Student · Kerala</div>
+            </div>
+            <div class="avail-badge" style="font-size:.7rem;padding:.28rem .7rem;">
+              <span class="avail-dot" style="width:6px;height:6px;"></span> Active
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Side -->
+      <div>
+        <div class="section-tag"><i data-lucide="user" style="width:13px;height:13px;"></i> ABOUT ME</div>
+        <h2 class="section-title">Motivated <span class="text-grad">BCA Graduate</span> & Tech Enthusiast</h2>
+        <div class="divider"></div>
+
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:1.5rem;">
+          I'm a <strong style="color:#fff;">Bachelor of Computer Applications (BCA)</strong> student at Mahatma Gandhi University, Kerala (2024–2027), with a passionate interest in Cyber Security, Networking, and Software Development.
+        </p>
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:1.5rem;">
+          During my internship at <strong style="color:var(--cyan);">SMEC Technologies Pvt. Ltd.</strong>, I gained hands-on experience in computer networking, cybersecurity principles, network configuration, and troubleshooting — translating theory into real-world technical skills.
+        </p>
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:2rem;">
+          I thrive on <strong style="color:#fff;">continuous learning</strong> and enjoy solving complex technical challenges. My goal is to build a career as a Software Developer and Cyber Security professional.
+        </p>
+
+        <!-- Key Traits -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:2rem;">
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--cyan);flex-shrink:0;"></i>
+            Continuous Learner
+          </div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--cyan);flex-shrink:0;"></i>
+            Problem Solver
+          </div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--cyan);flex-shrink:0;"></i>
+            Team Player
+          </div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--cyan);flex-shrink:0;"></i>
+            Quick Adaptability
+          </div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--cyan);flex-shrink:0;"></i>
+            Cyber Security Interest
+          </div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--cyan);flex-shrink:0;"></i>
+            Network Fundamentals
+          </div>
+        </div>
+
+        <!-- Language tags -->
+        <div style="margin-bottom:2rem;">
+          <div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;font-weight:600;">Languages</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.6rem;">
+            <div class="lang-tag">🇬🇧 English</div>
+            <div class="lang-tag">🇮🇳 Malayalam</div>
+            <div class="lang-tag">🇮🇳 Hindi</div>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn-primary" style="display:inline-flex;">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+          Let's Connect
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     EDUCATION SECTION
+════════════════════════════════════════════════ -->
+<section id="education" class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-tag" style="justify-content:center;"><i data-lucide="graduation-cap" style="width:13px;height:13px;"></i> ACADEMIC BACKGROUND</div>
+      <h2 class="section-title">My <span class="text-grad">Education</span></h2>
+      <div class="divider" style="margin:1rem auto 0;"></div>
+    </div>
+
+    <div style="max-width:720px;margin:0 auto;">
+
+      <!-- BCA -->
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div style="flex:1;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem;">
+            <div>
+              <h3 style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.25rem;">
+                Bachelor of Computer Applications (BCA)
+              </h3>
+              <div style="font-size:.9rem;color:var(--cyan);font-weight:600;">Mahatma Gandhi University, Kerala</div>
+            </div>
+            <div style="background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.3);color:#60A5FA;padding:.25rem .75rem;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap;">
+              2024 – 2027
+            </div>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;">
+            Pursuing BCA with focus on programming, computer networks, database management, cybersecurity fundamentals, and software engineering principles.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;">
+            <div class="badge">Programming</div>
+            <div class="badge">Networking</div>
+            <div class="badge">Cyber Security</div>
+            <div class="badge">DBMS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12th -->
+      <div class="edu-card">
+        <div class="edu-icon">📚</div>
+        <div style="flex:1;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem;">
+            <div>
+              <h3 style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.25rem;">
+                Higher Secondary — 12th Grade
+              </h3>
+              <div style="font-size:.9rem;color:var(--cyan);font-weight:600;">Kerala State Board</div>
+            </div>
+            <div style="background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.25);color:#38BDF8;padding:.25rem .75rem;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap;">
+              2024
+            </div>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;">
+            Completed Higher Secondary education with a strong academic foundation, building core competencies in mathematics, science, and computer applications.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIENCE / INTERNSHIP SECTION
+════════════════════════════════════════════════ -->
+<section id="experience" class="section-pad" style="background:rgba(7,10,19,.5);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-tag" style="justify-content:center;"><i data-lucide="briefcase" style="width:13px;height:13px;"></i> PROFESSIONAL EXPERIENCE</div>
+      <h2 class="section-title">Work <span class="text-grad">Experience</span></h2>
+      <div class="divider" style="margin:1rem auto 0;"></div>
+    </div>
+
+    <div style="max-width:840px;margin:0 auto;">
+      <!-- Internship Card (big card) -->
+      <div style="background:rgba(17,24,39,.7);border:1px solid rgba(6,182,212,.2);border-radius:20px;padding:2.5rem;margin-bottom:2rem;position:relative;overflow:hidden;">
+        <!-- Accent blob -->
+        <div style="position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(37,99,235,.08),transparent);pointer-events:none;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;">
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="width:56px;height:56px;border-radius:14px;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.5rem;">
+              🛡️
+            </div>
+            <div>
+              <h3 style="font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:700;color:#fff;">Cyber Security & Networking Intern</h3>
+              <div style="font-size:.95rem;color:var(--cyan);font-weight:600;margin:.25rem 0;">SMEC Technologies Pvt. Ltd.</div>
+              <div style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;">
+                <i data-lucide="map-pin" style="width:13px;height:13px;"></i> Kerala, India
+              </div>
+            </div>
+          </div>
+          <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#34D399;padding:.4rem 1rem;border-radius:999px;font-size:.78rem;font-weight:600;">
+            ✓ Completed
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1.5rem;" class="exp-bullets">
+          <div style="display:flex;align-items:flex-start;gap:.6rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="circle-dot" style="width:14px;height:14px;color:var(--cyan);flex-shrink:0;margin-top:2px;"></i>
+            Practical knowledge of computer networking & cybersecurity principles
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:.6rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="circle-dot" style="width:14px;height:14px;color:var(--cyan);flex-shrink:0;margin-top:2px;"></i>
+            Network configuration, troubleshooting & basic security implementation
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:.6rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="circle-dot" style="width:14px;height:14px;color:var(--cyan);flex-shrink:0;margin-top:2px;"></i>
+            System administration and infrastructure monitoring
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:.6rem;font-size:.85rem;color:var(--muted);">
+            <i data-lucide="circle-dot" style="width:14px;height:14px;color:var(--cyan);flex-shrink:0;margin-top:2px;"></i>
+            Hands-on exposure to networking hardware and security tools
+          </div>
+        </div>
+
+        <!-- Tech tags -->
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;">
+          <div class="badge">Networking</div>
+          <div class="badge">Cyber Security</div>
+          <div class="badge">System Admin</div>
+          <div class="badge">Troubleshooting</div>
+          <div class="badge">Network Config</div>
+        </div>
+      </div>
+
+      <!-- Future Goal Card -->
+      <div style="background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(6,182,212,.1));border:1px solid rgba(6,182,212,.2);border-radius:20px;padding:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(6,182,212,.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🚀</div>
+        <div>
+          <h4 style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.3rem;">Future Goal</h4>
+          <p style="font-size:.88rem;color:var(--muted);">Aspiring to work as a <strong style="color:var(--cyan);">Software Developer & Cyber Security Analyst</strong>, building secure, scalable digital solutions for real-world challenges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     SKILLS SECTION
+════════════════════════════════════════════════ -->
+<section id="skills" class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-tag" style="justify-content:center;"><i data-lucide="code-2" style="width:13px;height:13px;"></i> TECHNICAL EXPERTISE</div>
+      <h2 class="section-title">Skills & <span class="text-grad">Competencies</span></h2>
+      <div class="divider" style="margin:1rem auto 0;"></div>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- Technical Skills -->
+      <div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:.6rem;margin-bottom:1.75rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.07);">
+          <i data-lucide="terminal" style="width:18px;height:18px;color:var(--cyan);"></i>
+          Technical Skills
+        </h3>
+
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">C / C++</span><span style="color:var(--cyan);">85%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">Python</span><span style="color:var(--cyan);">80%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="80%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">Java</span><span style="color:var(--cyan);">72%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="72%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">HTML / CSS / JavaScript</span><span style="color:var(--cyan);">88%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">MySQL / Databases</span><span style="color:var(--cyan);">78%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="78%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">Computer Networking</span><span style="color:var(--cyan);">82%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="82%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">Cyber Security Fundamentals</span><span style="color:var(--cyan);">80%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="80%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <label><span style="color:#e2e8f0;">Windows / Linux OS</span><span style="color:var(--cyan);">85%</span></label>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85%"></div></div>
+        </div>
+
+        <!-- Tool Badges -->
+        <div style="margin-top:1.75rem;">
+          <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.85rem;">Tools & Technologies</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.55rem;">
+            <div class="badge">Microsoft Word</div>
+            <div class="badge">Microsoft Excel</div>
+            <div class="badge">PowerPoint</div>
+            <div class="badge">Git</div>
+            <div class="badge">Linux Terminal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soft Skills & Process -->
+      <div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:.6rem;margin-bottom:1.75rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.07);">
+          <i data-lucide="heart-handshake" style="width:18px;height:18px;color:var(--blue);"></i>
+          Soft Skills
+        </h3>
+
+        <div class="soft-chips" style="margin-bottom:2rem;">
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Problem Solving</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Communication</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Teamwork</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Time Management</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Adaptability</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Quick Learning</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Leadership</div>
+          <div class="soft-chip"><div class="soft-chip-dot"></div> Creativity</div>
+        </div>
+
+        <!-- Work Process mini-list -->
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.07);">
+          <i data-lucide="workflow" style="width:18px;height:18px;color:var(--cyan);"></i>
+          Work Approach
+        </h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div class="process-step">
+            <div class="wp-num">01</div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;color:#fff;margin-bottom:.2rem;">Understand</div>
+              <div style="font-size:.8rem;color:var(--muted);">Analyzing requirements, goals, and technical constraints clearly.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="wp-num">02</div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;color:#fff;margin-bottom:.2rem;">Plan</div>
+              <div style="font-size:.8rem;color:var(--muted);">Designing efficient solution architecture before writing any code.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="wp-num">03</div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;color:#fff;margin-bottom:.2rem;">Build & Test</div>
+              <div style="font-size:.8rem;color:var(--muted);">Implementing with best practices, then rigorously testing for quality.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="wp-num">04</div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;color:#fff;margin-bottom:.2rem;">Deliver</div>
+              <div style="font-size:.8rem;color:var(--muted);">Delivering optimized, documented, and maintainable solutions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     PROJECTS SECTION
+════════════════════════════════════════════════ -->
+<section id="projects" class="section-pad" style="background:rgba(7,10,19,.5);">
+  <div class="container">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:3rem;">
+      <div>
+        <div class="section-tag"><i data-lucide="folder-git-2" style="width:13px;height:13px;"></i> SELECTED PROJECTS</div>
+        <h2 class="section-title" style="margin-bottom:0;">Featured <span class="text-grad">Work</span></h2>
+      </div>
+      <a href="https://github.com/jinsshinto" target="_blank" rel="noopener"
+         style="display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.85rem;text-decoration:none;transition:color .2s;"
+         onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--muted)'">
+        View All Projects <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+      </a>
+    </div>
+
+    <div class="proj-grid">
+
+      <!-- Project 1: Portfolio Website -->
+      <div class="proj-card">
+        <div style="height:180px;overflow:hidden;">
+          <img src="./images/portfolio_preview.png" alt="Portfolio Website" style="width:100%;height:180px;object-fit:cover;transition:transform .4s;" class="proj-img" />
+        </div>
+        <div class="proj-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+            <div class="badge" style="font-size:.7rem;">Web App</div>
+            <div style="font-size:.72rem;color:var(--muted);">2026</div>
+          </div>
+          <div class="proj-card-title">Personal Portfolio Website</div>
+          <div class="proj-card-desc">Modern developer portfolio built with React, Vite, and Tailwind CSS featuring glassmorphic design and smooth animations.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;">
+            <div class="badge" style="font-size:.7rem;">React</div>
+            <div class="badge" style="font-size:.7rem;">Tailwind CSS</div>
+            <div class="badge" style="font-size:.7rem;">JavaScript</div>
+          </div>
+          <div class="proj-card-footer">
+            <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" class="btn-outline" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="github" style="width:14px;height:14px;"></i> Code
+            </a>
+            <a href="#" class="btn-primary" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Student Management System -->
+      <div class="proj-card">
+        <div style="height:180px;overflow:hidden;">
+          <img src="./images/student_management.png" alt="Student Management System" style="width:100%;height:180px;object-fit:cover;transition:transform .4s;" class="proj-img" />
+        </div>
+        <div class="proj-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+            <div class="badge" style="font-size:.7rem;">Software</div>
+            <div style="font-size:.72rem;color:var(--muted);">2025</div>
+          </div>
+          <div class="proj-card-title">Student Management System</div>
+          <div class="proj-card-desc">Developed a student management application using Python and MySQL with full CRUD operations for efficient student record management.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;">
+            <div class="badge" style="font-size:.7rem;">Python</div>
+            <div class="badge" style="font-size:.7rem;">MySQL</div>
+            <div class="badge" style="font-size:.7rem;">CRUD</div>
+          </div>
+          <div class="proj-card-footer">
+            <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" class="btn-outline" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="github" style="width:14px;height:14px;"></i> Code
+            </a>
+            <a href="#" class="btn-primary" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> View
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Network Design -->
+      <div class="proj-card">
+        <div style="height:180px;overflow:hidden;">
+          <img src="./images/network_topology.png" alt="Network Design Project" style="width:100%;height:180px;object-fit:cover;transition:transform .4s;" class="proj-img" />
+        </div>
+        <div class="proj-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+            <div class="badge" style="font-size:.7rem;">Networking</div>
+            <div style="font-size:.72rem;color:var(--muted);">2026</div>
+          </div>
+          <div class="proj-card-title">Network Design Project</div>
+          <div class="proj-card-desc">Designed and simulated enterprise network topology with subnetting, VLAN configuration, and routing protocols for high availability.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;">
+            <div class="badge" style="font-size:.7rem;">Packet Tracer</div>
+            <div class="badge" style="font-size:.7rem;">IPv4/IPv6</div>
+            <div class="badge" style="font-size:.7rem;">VLAN</div>
+          </div>
+          <div class="proj-card-footer">
+            <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" class="btn-outline" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="github" style="width:14px;height:14px;"></i> Code
+            </a>
+            <a href="#" class="btn-primary" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> View
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: Cyber Security Lab -->
+      <div class="proj-card">
+        <div style="height:180px;overflow:hidden;">
+          <img src="./images/cyber_security.png" alt="Cyber Security Internship Project" style="width:100%;height:180px;object-fit:cover;transition:transform .4s;" class="proj-img" />
+        </div>
+        <div class="proj-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+            <div class="badge" style="font-size:.7rem;">Security Lab</div>
+            <div style="font-size:.72rem;color:var(--muted);">2026</div>
+          </div>
+          <div class="proj-card-title">Cyber Security Internship Lab</div>
+          <div class="proj-card-desc">Hands-on security labs from SMEC Technologies internship — network scanning, packet analysis, firewall configuration, and vulnerability assessment.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;">
+            <div class="badge" style="font-size:.7rem;">Wireshark</div>
+            <div class="badge" style="font-size:.7rem;">Nmap</div>
+            <div class="badge" style="font-size:.7rem;">Network Security</div>
+          </div>
+          <div class="proj-card-footer">
+            <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" class="btn-outline" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="github" style="width:14px;height:14px;"></i> Code
+            </a>
+            <a href="#" class="btn-primary" style="padding:.45rem .9rem;font-size:.78rem;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> View
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     CERTIFICATIONS SECTION
+════════════════════════════════════════════════ -->
+<section class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-tag" style="justify-content:center;"><i data-lucide="award" style="width:13px;height:13px;"></i> CREDENTIALS</div>
+      <h2 class="section-title">Professional <span class="text-grad">Certifications</span></h2>
+      <div class="divider" style="margin:1rem auto 0;"></div>
+    </div>
+
+    <div class="cert-grid" style="max-width:900px;margin:0 auto;">
+
+      <div class="cert-card">
+        <div class="cert-icon"><i data-lucide="shield-check" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem;">Introduction to Cyber Security</div>
+          <div style="font-size:.8rem;color:var(--muted);">Security Foundations Certificate</div>
+        </div>
+        <div style="margin-left:auto;"><i data-lucide="check-circle-2" style="width:18px;height:18px;color:#34D399;"></i></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(37,99,235,.15);color:var(--blue);"><i data-lucide="code" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem;">Python Programming</div>
+          <div style="font-size:.8rem;color:var(--muted);">Programming Fundamentals</div>
+        </div>
+        <div style="margin-left:auto;"><i data-lucide="check-circle-2" style="width:18px;height:18px;color:#34D399;"></i></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(139,92,246,.15);color:#A78BFA;"><i data-lucide="network" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem;">Computer Networking Fundamentals</div>
+          <div style="font-size:.8rem;color:var(--muted);">Networking Core Certificate</div>
+        </div>
+        <div style="margin-left:auto;"><i data-lucide="check-circle-2" style="width:18px;height:18px;color:#34D399;"></i></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(16,185,129,.15);color:#34D399;"><i data-lucide="briefcase" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem;">Cyber Security & Networking Internship</div>
+          <div style="font-size:.8rem;color:var(--muted);">SMEC Technologies Pvt. Ltd.</div>
+        </div>
+        <div style="margin-left:auto;"><i data-lucide="check-circle-2" style="width:18px;height:18px;color:#34D399;"></i></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT SECTION
+════════════════════════════════════════════════ -->
+<section id="contact" class="section-pad" style="background:rgba(7,10,19,.5);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-tag" style="justify-content:center;"><i data-lucide="mail" style="width:13px;height:13px;"></i> GET IN TOUCH</div>
+      <h2 class="section-title">Let's Work <span class="text-grad">Together</span></h2>
+      <p style="color:var(--muted);font-size:.95rem;max-width:500px;margin:.75rem auto 0;">
+        I'm currently open for internships, project collaborations, and opportunities. Let's create something amazing!
+      </p>
+      <div class="divider" style="margin:1.25rem auto 0;"></div>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Left: Contact Info -->
+      <div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:1.5rem;">Contact Details</h3>
+
+        <a href="tel:+917560826727" class="contact-info-item">
+          <div class="ci-icon" style="background:rgba(6,182,212,.12);color:var(--cyan);">
+            <i data-lucide="phone" style="width:20px;height:20px;"></i>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;">Phone</div>
+            <div style="font-weight:600;color:#fff;font-family:monospace;">+91 7560826727</div>
+          </div>
+        </a>
+
+        <a href="mailto:jinsshinto28@gmail.com" class="contact-info-item">
+          <div class="ci-icon" style="background:rgba(37,99,235,.12);color:var(--blue);">
+            <i data-lucide="mail" style="width:20px;height:20px;"></i>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;">Email</div>
+            <div style="font-weight:600;color:#fff;font-family:monospace;">jinsshinto28@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://linkedin.com/in/jinsshinto" target="_blank" rel="noopener" class="contact-info-item">
+          <div class="ci-icon" style="background:rgba(14,165,233,.12);color:#38BDF8;">
+            <i data-lucide="linkedin" style="width:20px;height:20px;"></i>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;">LinkedIn</div>
+            <div style="font-weight:600;color:#fff;font-family:monospace;">linkedin.com/in/jinsshinto</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" class="contact-info-item">
+          <div class="ci-icon" style="background:rgba(255,255,255,.06);color:#e2e8f0;">
+            <i data-lucide="github" style="width:20px;height:20px;"></i>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;">GitHub</div>
+            <div style="font-weight:600;color:#fff;font-family:monospace;">github.com/jinsshinto</div>
+          </div>
+        </a>
+
+        <div class="contact-info-item" style="cursor:default;">
+          <div class="ci-icon" style="background:rgba(16,185,129,.12);color:#34D399;">
+            <i data-lucide="map-pin" style="width:20px;height:20px;"></i>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;">Location</div>
+            <div style="font-weight:600;color:#fff;">Kerala, India</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div>
+        <div style="background:rgba(17,24,39,.7);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;">
+          <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:1.5rem;">Send a Message</h3>
+
+          <form id="contact-form" style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="form-row">
+              <div>
+                <label style="display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;">Name *</label>
+                <input type="text" id="f-name" placeholder="Jins Shinto" class="contact-input" required />
+              </div>
+              <div>
+                <label style="display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;">Email *</label>
+                <input type="email" id="f-email" placeholder="you@example.com" class="contact-input" required />
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;">Subject</label>
+              <input type="text" id="f-subject" placeholder="Project collaboration / Internship" class="contact-input" />
+            </div>
+            <div>
+              <label style="display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;">Message *</label>
+              <textarea id="f-msg" placeholder="Tell me about your project or opportunity…" class="contact-input" rows="5" style="resize:none;" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">
+              <i data-lucide="send" style="width:16px;height:16px;"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer style="background:var(--bg2);padding:3rem 0;">
+  <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+
+    <div style="display:flex;align-items:center;gap:.85rem;">
+      <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#06B6D4);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:.9rem;color:#fff;">JS</div>
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;color:#fff;">JINS SHINTO</div>
+        <div style="font-size:.72rem;color:var(--muted);">© 2026 Jins Shinto. All rights reserved.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:.6rem;">
+      <a href="https://github.com/jinsshinto" target="_blank" rel="noopener" aria-label="GitHub"
+         style="width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='var(--muted)'">
+        <i data-lucide="github" style="width:16px;height:16px;"></i>
+      </a>
+      <a href="https://linkedin.com/in/jinsshinto" target="_blank" rel="noopener" aria-label="LinkedIn"
+         style="width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='var(--muted)'">
+        <i data-lucide="linkedin" style="width:16px;height:16px;"></i>
+      </a>
+      <a href="mailto:jinsshinto28@gmail.com" aria-label="Email"
+         style="width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='var(--muted)'">
+        <i data-lucide="mail" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ── Scroll To Top ── -->
+<button id="scroll-top" aria-label="Back to top">
+  <i data-lucide="chevron-up" style="width:22px;height:22px;"></i>
+</button>
+
+<!-- ── Toast ── -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════
+     RESUME MODAL
+════════════════════════════════════════════════ -->
+<div id="resume-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Resume Viewer">
+  <div class="modal-box">
+
+    <div style="padding:1.5rem 2rem;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;background:rgba(17,24,39,.9);">
+      <div style="display:flex;align-items:center;gap:.85rem;">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(6,182,212,.15);display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="file-text" style="width:20px;height:20px;color:var(--cyan);"></i>
+        </div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:#fff;">JINS SHINTO — Resume</div>
+          <div style="font-size:.75rem;color:var(--muted);font-family:monospace;">BCA Student · Cyber Security Intern</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <button id="dl-resume" class="btn-primary" style="padding:.5rem 1rem;font-size:.78rem;">
+          <i data-lucide="download" style="width:14px;height:14px;"></i> Download
+        </button>
+        <button id="close-resume" style="background:none;border:1px solid rgba(255,255,255,.12);border-radius:8px;cursor:pointer;color:var(--muted);padding:.45rem;transition:all .2s;"
+          onmouseover="this.style.color='#fff';this.style.borderColor='rgba(255,255,255,.3)'"
+          onmouseout="this.style.color='var(--muted)';this.style.borderColor='rgba(255,255,255,.12)'">
+          <i data-lucide="x" style="width:18px;height:18px;display:block;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div style="padding:2rem;font-size:.88rem;color:var(--text);line-height:1.75;display:flex;flex-direction:column;gap:1.5rem;">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.82rem;color:var(--muted);background:rgba(255,255,255,.03);padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,.06);">
+        <div style="display:flex;align-items:center;gap:.5rem;"><i data-lucide="phone" style="width:13px;height:13px;color:var(--cyan);"></i> +91 7560826727</div>
+        <div style="display:flex;align-items:center;gap:.5rem;"><i data-lucide="mail" style="width:13px;height:13px;color:var(--cyan);"></i> jinsshinto28@gmail.com</div>
+        <div style="display:flex;align-items:center;gap:.5rem;"><i data-lucide="linkedin" style="width:13px;height:13px;color:var(--cyan);"></i> linkedin.com/in/jinsshinto</div>
+        <div style="display:flex;align-items:center;gap:.5rem;"><i data-lucide="map-pin" style="width:13px;height:13px;color:var(--cyan);"></i> Kerala, India</div>
+      </div>
+
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid rgba(6,182,212,.2);padding-bottom:.5rem;margin-bottom:.75rem;">Summary</div>
+        <p style="color:var(--muted);">Motivated Bachelor of Computer Applications (BCA) graduate with a strong foundation in programming, computer networking, cybersecurity, and problem-solving. Eager to contribute to a dynamic organization by applying technical skills, continuously learning new technologies, and delivering high-quality results.</p>
+      </div>
+
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid rgba(6,182,212,.2);padding-bottom:.5rem;margin-bottom:.75rem;">Education</div>
+        <div style="font-weight:600;color:#fff;">Bachelor of Computer Applications (BCA)</div>
+        <div style="color:var(--muted);">Mahatma Gandhi University, Kerala &nbsp;·&nbsp; 2024 – 2027</div>
+        <div style="font-weight:600;color:#fff;margin-top:.75rem;">Higher Secondary (12th)</div>
+        <div style="color:var(--muted);">Kerala State Board &nbsp;·&nbsp; 2024</div>
+      </div>
+
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid rgba(6,182,212,.2);padding-bottom:.5rem;margin-bottom:.75rem;">Experience</div>
+        <div style="font-weight:600;color:#fff;">Cyber Security and Networking Intern</div>
+        <div style="color:var(--cyan);margin-bottom:.5rem;">SMEC Technologies Pvt. Ltd.</div>
+        <ul style="list-style:disc;padding-left:1.2rem;color:var(--muted);display:flex;flex-direction:column;gap:.35rem;">
+          <li>Gained practical knowledge of computer networking, cybersecurity principles, and system administration.</li>
+          <li>Assisted in network configuration, troubleshooting, and implementing basic security practices.</li>
+        </ul>
+      </div>
+
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid rgba(6,182,212,.2);padding-bottom:.5rem;margin-bottom:.75rem;">Technical Skills</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <div class="badge">C / C++</div><div class="badge">Python</div><div class="badge">Java</div>
+          <div class="badge">HTML / CSS / JS</div><div class="badge">MySQL</div>
+          <div class="badge">Computer Networking</div><div class="badge">Cyber Security</div>
+          <div class="badge">Windows / Linux</div><div class="badge">Microsoft Office</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid rgba(6,182,212,.2);padding-bottom:.5rem;margin-bottom:.75rem;">Certifications</div>
+        <ul style="list-style:disc;padding-left:1.2rem;color:var(--muted);display:flex;flex-direction:column;gap:.35rem;">
+          <li>Introduction to Cyber Security</li>
+          <li>Python Programming</li>
+          <li>Computer Networking Fundamentals</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Responsive mobile hide/show helpers ── -->
+<style>
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 720px) {
+    .hide-mobile { display: none !important; }
+    .show-mobile { display: block !important; }
+    #hero { grid-template-columns: 1fr !important; padding-top: 6rem !important; text-align: center !important; }
+    .hero-role-line { justify-content: center !important; }
+    .stats-row { max-width: 100% !important; }
+    .photo-outer { width: 220px !important; height: 220px !important; }
+    .badge-tl { font-size: .65rem !important; padding: .35rem .65rem !important; left: -10px !important; }
+    .badge-br { font-size: .65rem !important; padding: .35rem .65rem !important; right: -10px !important; }
+    .about-grid, .skills-grid, .contact-grid, .process-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    .form-row { grid-template-columns: 1fr !important; }
+    .exp-bullets { grid-template-columns: 1fr !important; }
+  }
+  .show-mobile { display: none; }
+</style>
+
+<script src="script.js"></script>
+</body>
+</html>
